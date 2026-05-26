@@ -141,6 +141,14 @@
     box-shadow:var(--shadow); text-decoration:none; color:var(--ink);
   }
   .tile:hover{background:#fdfefe; border-color:#d7e2ea;}
+  .tile[data-tool="kit"]{
+    border-color:var(--brand-700);
+    box-shadow:0 0 0 2px rgba(69,109,119,.34), var(--shadow);
+  }
+  .tile[data-tool="kit"]:hover{
+    border-color:var(--brand-700);
+    box-shadow:0 0 0 2px rgba(69,109,119,.46), var(--shadow-btn-hover);
+  }
   .badge{
     width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
     background:linear-gradient(135deg, var(--brand) 0%, var(--brand-300) 100%);
