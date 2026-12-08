@@ -278,6 +278,13 @@
   .start-details{border-bottom:1px solid var(--line); background:linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);}
   .start-details summary{display:none;}
   .start-wrap{padding-bottom:6px;}
+  #start-game-link{
+    display:inline-flex; align-items:center; max-width:100%; box-sizing:border-box;
+    min-height:44px; padding:4px; color:var(--brand-700); font-size:14px;
+    font-weight:700; text-decoration:underline; text-underline-offset:3px;
+    overflow-wrap:anywhere;
+  }
+  #start-game-link:focus-visible{outline:2px solid var(--brand-700); outline-offset:2px; border-radius:4px;}
   .flow-grid{display:grid; gap:10px; margin-top:8px;}
   @media (min-width:1024px){ .flow-grid{grid-template-columns: repeat(3, 1fr);} }
   .card{background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:12px;}
@@ -479,6 +486,9 @@
         <h2>🧭 まずはここから</h2>
         <p class="desc">初めての方は「診断」または「3分スタート」から。目的が決まっている場合はショートカットが便利です。</p>
 
+        <a id="start-game-link" data-tool="kaikei-time-lag-game"
+           href="https://kaikei-time-lag-game.takatrp0222.chatgpt.site/" target="_blank" rel="noopener">ゲームで体験：試算表が届くまで</a>
+
         <div class="flow-grid">
           <div class="card">
             <h4>3分でできる診断</h4>
@@ -628,7 +638,7 @@
               <span class="title-text">試算表が届くまで</span>
               <span class="new-inline" aria-label="新規">NEW!!</span>
             </div>
-            <p class="desc">パン屋経営で学ぶ月次決算と変動PL</p>
+            <p class="desc">パン屋ゲームで学ぶ月次決算と変動PL</p>
           </div>
         </a>
       </div>
@@ -743,7 +753,7 @@
     © <span id="cpy-year">2025-2026</span> <a href="https://www.matsumoto-kaikei.or.jp/" target="_blank" rel="noopener license">税理士法人松本会計事務所</a> ｜
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a> ｜
     <a href="/tool-portal/terms.html" target="_blank" rel="noopener">利用条件</a> ｜
-    <span id="build-rev">r76</span>（最終更新日: <span id="last-updated-date"></span>）
+    <span id="build-rev">r77</span>（最終更新日: <span id="last-updated-date"></span>）
   </footer>
 
 <script>
