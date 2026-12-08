@@ -154,6 +154,8 @@
     background:linear-gradient(135deg, var(--brand) 0%, var(--brand-300) 100%);
     color:#fff; font-weight:900; flex:0 0 auto;
   }
+  .badge.game-icon{overflow:hidden;}
+  .badge.game-icon img{width:100%;height:100%;display:block;object-fit:cover;}
   .badge svg{width:20px; height:20px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
   .tile .ttext{display:flex; flex-direction:column; gap:2px; min-width:0;}
   .tile .ttext .title{font-size:15px; font-weight:900;}
@@ -346,7 +348,8 @@
 
   .tile[data-tool="kit"] .ttext .title,
   .tile[data-tool="pdf-manager"] .ttext .title,
-  .tile[data-tool="spending-reduction"] .ttext .title{
+  .tile[data-tool="spending-reduction"] .ttext .title,
+  .tile[data-tool="kaikei-time-lag-game"] .ttext .title{
     display:flex;
     align-items:center;
     gap:8px;
@@ -357,14 +360,16 @@
   }
   .tile[data-tool="kit"] .ttext .title .title-text,
   .tile[data-tool="pdf-manager"] .ttext .title .title-text,
-  .tile[data-tool="spending-reduction"] .ttext .title .title-text{
+  .tile[data-tool="spending-reduction"] .ttext .title .title-text,
+  .tile[data-tool="kaikei-time-lag-game"] .ttext .title .title-text{
     min-width:0;
     overflow:hidden;
     text-overflow:ellipsis;
   }
   .tile[data-tool="kit"] .ttext .title .new-inline,
   .tile[data-tool="pdf-manager"] .ttext .title .new-inline,
-  .tile[data-tool="spending-reduction"] .ttext .title .new-inline{
+  .tile[data-tool="spending-reduction"] .ttext .title .new-inline,
+  .tile[data-tool="kaikei-time-lag-game"] .ttext .title .new-inline{
     flex:0 0 auto;
     display:inline-flex;
     align-items:center;
@@ -406,15 +411,18 @@
   @media (max-width:480px){
     .tile[data-tool="kit"] .ttext .title,
     .tile[data-tool="pdf-manager"] .ttext .title,
-    .tile[data-tool="spending-reduction"] .ttext .title{ gap:6px; }
+    .tile[data-tool="spending-reduction"] .ttext .title,
+    .tile[data-tool="kaikei-time-lag-game"] .ttext .title{ gap:6px; }
     .tile[data-tool="kit"] .ttext .title .new-inline,
     .tile[data-tool="pdf-manager"] .ttext .title .new-inline,
-    .tile[data-tool="spending-reduction"] .ttext .title .new-inline{ height:20px; font-size:11px; padding:0 9px; }
+    .tile[data-tool="spending-reduction"] .ttext .title .new-inline,
+    .tile[data-tool="kaikei-time-lag-game"] .ttext .title .new-inline{ height:20px; font-size:11px; padding:0 9px; }
   }
   @media (prefers-reduced-motion: reduce){
     .tile[data-tool="kit"] .ttext .title .new-inline,
     .tile[data-tool="pdf-manager"] .ttext .title .new-inline,
-    .tile[data-tool="spending-reduction"] .ttext .title .new-inline{ animation:none; }
+    .tile[data-tool="spending-reduction"] .ttext .title .new-inline,
+    .tile[data-tool="kaikei-time-lag-game"] .ttext .title .new-inline{ animation:none; }
   }
 </style>
 
@@ -612,8 +620,8 @@
         </a>
         <a class="tile" id="kaikei-time-lag-game" data-tool="kaikei-time-lag-game"
            href="https://kaikei-time-lag-game.takatrp0222.chatgpt.site/" target="_blank" rel="noopener">
-          <div class="badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H5V3h2z"/><path d="M14 3v5h5M8 16l3-3 2 2 3-4"/></svg>
+          <div class="badge game-icon" aria-hidden="true">
+            <img src="https://kaikei-time-lag-game.takatrp0222.chatgpt.site/icon-192.png" alt="" width="36" height="36" referrerpolicy="no-referrer" />
           </div>
           <div class="ttext">
             <div class="title">
@@ -735,7 +743,7 @@
     © <span id="cpy-year">2025-2026</span> <a href="https://www.matsumoto-kaikei.or.jp/" target="_blank" rel="noopener license">税理士法人松本会計事務所</a> ｜
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a> ｜
     <a href="/tool-portal/terms.html" target="_blank" rel="noopener">利用条件</a> ｜
-    <span id="build-rev">r74</span>（最終更新日: <span id="last-updated-date"></span>）
+    <span id="build-rev">r75</span>（最終更新日: <span id="last-updated-date"></span>）
   </footer>
 
 <script>
@@ -1116,6 +1124,7 @@
     if (topTiles.length > 0) {
       topTiles.forEach((item, index) => {
         const clone = item.tile.cloneNode(true);
+        clone.removeAttribute('id');
         const toolKey = item.toolKey;
 
         if (index === 0) {
