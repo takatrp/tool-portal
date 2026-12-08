@@ -610,6 +610,19 @@
             <p class="desc">売上高と限界利益、固定費の関係を直感的に理解</p>
           </div>
         </a>
+        <a class="tile" id="kaikei-time-lag-game" data-tool="kaikei-time-lag-game"
+           href="https://kaikei-time-lag-game.takatrp0222.chatgpt.site/" target="_blank" rel="noopener">
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H5V3h2z"/><path d="M14 3v5h5M8 16l3-3 2 2 3-4"/></svg>
+          </div>
+          <div class="ttext">
+            <div class="title">
+              <span class="title-text">試算表が届くまで</span>
+              <span class="new-inline" aria-label="新規">NEW!!</span>
+            </div>
+            <p class="desc">その情報で判断できますか？ パン屋の経営を通じて、数字が届く早さと変動PLの違いを体感。</p>
+          </div>
+        </a>
       </div>
     </div>
 
@@ -722,7 +735,7 @@
     © <span id="cpy-year">2025-2026</span> <a href="https://www.matsumoto-kaikei.or.jp/" target="_blank" rel="noopener license">税理士法人松本会計事務所</a> ｜
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a> ｜
     <a href="/tool-portal/terms.html" target="_blank" rel="noopener">利用条件</a> ｜
-    <span id="build-rev">r73</span>（最終更新日: <span id="last-updated-date"></span>）
+    <span id="build-rev">r74</span>（最終更新日: <span id="last-updated-date"></span>）
   </footer>
 
 <script>
@@ -793,6 +806,7 @@
   const PORTAL_HOME = 'https://takatrp.github.io/tool-portal/';
   const tools = {
     pl: 'https://takatrp.github.io/hendou_PL/',
+    'kaikei-time-lag-game': 'https://kaikei-time-lag-game.takatrp0222.chatgpt.site/',
     sales: 'https://takatrp.github.io/convert-to-sales/',
     price: 'https://takatrp.github.io/price-up-down/',
     labor: 'https://takatrp.github.io/time-unit-cost/',
@@ -876,6 +890,7 @@
   };
   const labels = {
     pl:'変動PL',
+    'kaikei-time-lag-game':'試算表が届くまで',
     sales:'売上換算',
     price:'価格改定',
     labor:'人件費見える化',
@@ -969,6 +984,7 @@
   const mainSections = ['start-details', 'shitenno', 'others'];
 
   const searchDict = {
+    'kaikei-time-lag-game': { tags: ['試算表', '届くまで', '月次決算', '自計化', '記帳代行', '変動pl', '変動損益計算書', '経営ゲーム', 'シミュレーション', 'パン屋'], weight: 1.1 },
     price: { tags: ['価格', '改定', '値上げ', '値下げ', '単価', '値引', '客離れ', 'コンペ', '安売り', '原価高騰', 'セーフティ', '安全', '維持', '限界利益率'], weight: 1.2 },
     ccc: { tags: ['ccc', '資金繰り', 'キャッシュ', 'キャッシュフロー', 'サイクル', '運転資金', '資金', 'コンバージョン', 'お金がない', '残らない', 'タイムラグ', '業界平均', '手形', '在庫', '支払', '回収', 'サイト', '黒字'], weight: 1.2 },
     labor: { tags: ['人件費', '採用', '配置', '給与', '時給', '残業', '時間単価', '見える化', '手作業', '会議', 'パート', '手入力', '無駄', '生産性', '時間コスト', '雇いたい', '事務員', '残業代'], weight: 1.2 },
